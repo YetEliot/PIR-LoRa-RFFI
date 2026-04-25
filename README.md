@@ -9,7 +9,7 @@ If you find this code or our paper useful in your research, please consider citi
   title={Physics-Informed Residual Learning for Channel-Robust LoRa Radio Frequency Fingerprinting},
   author={Author1 and Author2 and Author3},
   booktitle={Australasian Conference on Information Security and Privacy (ACISP)},
-  year={202X}
+  year={2026} 
 }
 ```
 
