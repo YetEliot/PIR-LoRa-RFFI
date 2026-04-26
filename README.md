@@ -1,15 +1,11 @@
-This repository provides the official implementation of the **Physics-Informed Residual (PIR)** framework for channel-robust LoRa Radio Frequency Fingerprinting Identification (RFFI). The system is evaluated utilizing a comprehensive public dataset containing signals from 60 LoRa devices. Detailed instructions for configuring the different channel robustness and open-set sub-datasets can be found in the **Dataset Download & Setup** section. The **Usage** section covers the execution of the full training and zero-shot evaluation pipelines. For deeper implementation details, please refer to the code comments.
+This repository provides the official implementation of the **Physics-Informed Residual (PIR)** framework for channel-robust LoRa Radio Frequency Fingerprinting Identification (RFFI). The system is evaluated utilizing a comprehensive public dataset containing signals from LoRa devices. Detailed instructions for configuring the different channel robustness and open-set sub-datasets can be found in the **Dataset Download & Setup** section. The **Usage** section covers the execution of the full training and zero-shot evaluation pipelines. For deeper implementation details, please refer to the code comments.
 
 ##  Citation
 
-If you find this code or our paper useful in your research, please consider citing:
+If you find this code or our paper useful in your research, please consider citing (We will provide upon publication...):
 
 ```bibtex
-@inproceedings{Authors202XPhysics,
-  title={Physics-Informed Residual Learning for Channel-Robust LoRa Radio Frequency Fingerprinting},
-  author={Author1 and Author2 and Author3},
-  booktitle={Australasian Conference on Information Security and Privacy (ACISP)},
-  year={2026} 
+@inproceedings{
 }
 ```
 
