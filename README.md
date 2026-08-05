@@ -5,8 +5,8 @@ This repository provides the official implementation of the **Physics-Informed R
 If you find this code or our paper useful in your research, please consider citing (We will provide upon publication...):
 
 ```bibtex
-@inproceedings{Toe, E.; Ferrier, L.; Jaafar, F. Enhancing Channel Robustness in LoRa Radio Frequency Fingerprinting through a Physics-Informed
-Residual Spectrogram. Pragmatic Cybersecurity 2026, Volume(Issue), Page Number. https://doi.org/10.xxxx/xxx}
+@inproceedings{ Toe, E.; Ferrier, L.; Jaafar, F. Enhancing Channel Robustness in LoRa Radio Frequency Fingerprinting through a Physics-Informed
+Residual Spectrogram. Pragmatic Cybersecurity 2026, Volume(Issue), Page Number. https://doi.org/10.xxxx/xxx }
 ```
 
 ##  Key Features
