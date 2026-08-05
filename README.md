@@ -6,8 +6,7 @@ If you find this code or our paper useful in your research, please consider citi
 
 ```bibtex
 @inproceedings{Toe, E.; Ferrier, L.; Jaafar, F. Enhancing Channel Robustness in LoRa Radio Frequency Fingerprinting through a Physics-Informed
-Residual Spectrogram. Pragmatic Cybersecurity 2026, Volume(Issue), Page Number. https://doi.org/10.xxxx/xxx
-}
+Residual Spectrogram. Pragmatic Cybersecurity 2026, Volume(Issue), Page Number. https://doi.org/10.xxxx/xxx}
 ```
 
 ##  Key Features
