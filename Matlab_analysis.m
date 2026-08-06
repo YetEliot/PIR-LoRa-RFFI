@@ -87,7 +87,7 @@ tlo = tiledlayout(2,1,'TileSpacing','compact','Padding','compact');
 idx = 1000:1200; % zoom over a few samples
 
 % Unsynchronized
-nexttile; hold on;
+ax2a = nexttile; hold on;
 plot(real(sig_bad(idx)), 'Color', col_rx, 'LineWidth', lw);
 plot(real(ideal(idx)),   '--', 'Color', col_ideal, 'LineWidth', lw);
 ylabel('Amplitude','FontName',font_name,'FontSize',font_size_ax,'Color','k');
@@ -97,9 +97,10 @@ set(gca,'FontName',font_name,'FontSize',font_size_ax,'XTickLabel',[], ...
     'XColor','k','YColor','k','LineWidth',0.8,'Color','none');
 leg = legend({'Rx','Ideal'},'FontSize',font_size_leg,'Location','northeast');
 set(leg,'TextColor','k','Color','none','EdgeColor',[0 0 0]);
+fix_minus_signs_axes(ax2a);
 
 % Synchronized
-nexttile; hold on;
+ax2b = nexttile; hold on;
 plot(real(sig_good(idx)),  'Color', col_rx, 'LineWidth', lw);
 plot(real(ideal_good(idx)),'--', 'Color', col_ideal, 'LineWidth', lw);
 xlabel('Time Samples','FontName',font_name,'FontSize',font_size_ax,'Color','k');
@@ -108,6 +109,7 @@ title('(b) Synchronized','FontName',font_name,'FontSize',font_size_ti,'Color','k
 grid on; box on; axis tight;
 set(gca,'FontName',font_name,'FontSize',font_size_ax, ...
     'XColor','k','YColor','k','LineWidth',0.8,'Color','none');
+fix_minus_signs_axes(ax2b);
 
 exportgraphics(fig2, fullfile(outdir,'Alignment.png'), ...
     'Resolution', 600, 'BackgroundColor','none');
@@ -127,7 +129,7 @@ fig3 = figure('Units','inches','Position',[1,1,width_2col,2.6], ...
 tlo = tiledlayout(1,3,'TileSpacing','compact','Padding','compact');
 
 % (a) STFT
-nexttile;
+ax3a = nexttile;
 imagesc(t_ms, f_khz, stft); axis xy;
 colormap(gca, turbo(256));
 title('(a) Raw Spectrogram','FontName',font_name,'FontSize',font_size_ti,'Color','k');
@@ -136,9 +138,10 @@ ylabel('Frequency (kHz)','FontName',font_name,'FontSize',font_size_ax,'Color','k
 set(gca,'FontName',font_name,'FontSize',font_size_ax, ...
     'XColor','k','YColor','k','LineWidth',0.8,'Color','none');
 cb = colorbar; cb.Color = 'k'; cb.FontSize = font_size_leg; cb.Box = 'on';
+fix_minus_signs_axes(ax3a);
 
 % (b) CIS
-nexttile;
+ax3b = nexttile;
 imagesc(cis); axis xy;
 colormap(gca, turbo(256));
 title('(b) CIS','FontName',font_name,'FontSize',font_size_ti,'Color','k');
@@ -147,9 +150,10 @@ set(gca,'YTickLabel',[]);
 set(gca,'FontName',font_name,'FontSize',font_size_ax, ...
     'XColor','k','YColor','k','LineWidth',0.8,'Color','none');
 cb = colorbar; cb.Color = 'k'; cb.FontSize = font_size_leg; cb.Box = 'on';
+fix_minus_signs_axes(ax3b);
 
 % (c) PIR
-nexttile;
+ax3c = nexttile;
 imagesc(pir); axis xy;
 colormap(gca, parula(256));
 title('(c) PIR Residual','FontName',font_name,'FontSize',font_size_ti,'Color','k');
@@ -159,8 +163,11 @@ set(gca,'FontName',font_name,'FontSize',font_size_ax, ...
     'XColor','k','YColor','k','LineWidth',0.8,'Color','none');
 cb = colorbar; cb.Label.String = 'dB'; cb.Label.Color = 'k';
 cb.Color = 'k'; cb.FontSize = font_size_leg; cb.Box = 'on';
+fix_minus_signs_axes(ax3c);
 
 exportgraphics(fig3, fullfile(outdir,'Spectrograms.png'), ...
+    'Resolution', 600, 'BackgroundColor','none');
+exportgraphics(fig3, fullfile(outdir,'CIS_vs_PIR_spectrogram.png'), ...
     'Resolution', 600, 'BackgroundColor','none');
 
 %% ========================================================================
@@ -202,7 +209,7 @@ fig6 = figure('Units','inches','Position',[1,1,width_2col,3.0], ...
 tlo = tiledlayout(1,2,'TileSpacing','compact','Padding','compact');
 
 % (a) Correlation
-nexttile;
+ax6a = nexttile;
 b = bar(corrs, 0.55);
 b.FaceColor = [0.25 0.45 0.70]; b.EdgeColor = 'k'; b.LineWidth = 0.8;
 ylim([0.2 1.0]); yticks([0.2 0.4 0.6 0.8 1.0]);
@@ -214,9 +221,10 @@ set(gca,'FontName',font_name,'FontSize',font_size_ax, ...
     'XColor','k','YColor','k','LineWidth',0.8,'Color','none');
 yline(0.95,'--','LineWidth',1.2,'Color','k','Label','High stability', ...
     'LabelHorizontalAlignment','left','LabelVerticalAlignment','middle');
+fix_minus_signs_axes(ax6a);
 
 % (b) PSD
-nexttile; hold on;
+ax6b = nexttile; hold on;
 band = config.BW/2/1e3; % kHz
 yl = [-150 20];
 patch([-band band band -band], [yl(1) yl(1) yl(2) yl(2)], ...
@@ -236,8 +244,11 @@ leg = legend({'In-band','Dev 1','Dev 2','Dev 3'}, ...
 set(leg,'TextColor','k','Color','none','EdgeColor',[0 0 0]);
 set(gca,'FontName',font_name,'FontSize',font_size_ax, ...
     'XColor','k','YColor','k','LineWidth',0.8,'Color','none');
+fix_minus_signs_axes(ax6b);
 
 exportgraphics(fig6, fullfile(outdir,'PSD_Correlation.png'), ...
+    'Resolution', 600, 'BackgroundColor','none');
+exportgraphics(fig6, fullfile(outdir,'p_intra.png'), ...
     'Resolution', 600, 'BackgroundColor','none');
 
 %% ========================================================================
@@ -313,9 +324,55 @@ exportgraphics(fig7, fullfile(outdir,'Distances.png'), ...
 
 fprintf('Generation Complete.\n');
 
-%% ========================================================================
-% LOCAL HELPER FUNCTIONS
-% ========================================================================
+% Local helper function to replace ASCII hyphen (-) with proper Unicode minus sign (char(8722)) on tick labels
+function fix_minus_signs_axes(ax)
+    if nargin < 1, ax = gca; end
+    drawnow;
+    
+    % YTickLabel
+    yticks_vals = get(ax, 'YTick');
+    if ~isempty(yticks_vals)
+        ytick_strs = get(ax, 'YTickLabel');
+        if iscell(ytick_strs)
+            ytick_strs = strrep(ytick_strs, '-', char(8722));
+        elseif ischar(ytick_strs) || isstring(ytick_strs)
+            ytick_strs = strrep(cellstr(ytick_strs), '-', char(8722));
+        else
+            ytick_strs = arrayfun(@(v) strrep(num2str(v), '-', char(8722)), yticks_vals, 'UniformOutput', false);
+        end
+        set(ax, 'YTickLabel', ytick_strs);
+    end
+
+    % XTickLabel
+    xticks_vals = get(ax, 'XTick');
+    if ~isempty(xticks_vals)
+        xtick_strs = get(ax, 'XTickLabel');
+        if iscell(xtick_strs)
+            xtick_strs = strrep(xtick_strs, '-', char(8722));
+        elseif ischar(xtick_strs) || isstring(xtick_strs)
+            xtick_strs = strrep(cellstr(xtick_strs), '-', char(8722));
+        else
+            xtick_strs = arrayfun(@(v) strrep(num2str(v), '-', char(8722)), xticks_vals, 'UniformOutput', false);
+        end
+        set(ax, 'XTickLabel', xtick_strs);
+    end
+
+    % Colorbar TickLabels
+    fig = ancestor(ax, 'figure');
+    cbs = findobj(fig, 'Type', 'ColorBar');
+    for k = 1:length(cbs)
+        cbtick_strs = get(cbs(k), 'TickLabels');
+        if ~isempty(cbtick_strs)
+            if iscell(cbtick_strs)
+                cbtick_strs = strrep(cbtick_strs, '-', char(8722));
+            elseif ischar(cbtick_strs) || isstring(cbtick_strs)
+                cbtick_strs = strrep(cellstr(cbtick_strs), '-', char(8722));
+            end
+            set(cbs(k), 'TickLabels', cbtick_strs);
+        end
+    end
+end
+
 function [stft_map, f_khz, t_ms] = compute_stft_internal(s, cfg)
     s = s(:);
     [S,F,T] = spectrogram(s, rectwin(cfg.cis_win_len), ...
